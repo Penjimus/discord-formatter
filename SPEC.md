@@ -167,6 +167,13 @@ Même fonctionnement : une étape à la fois, scénarios ajoutés en §6 au déb
 - **Interface en anglais**, le français restant disponible (étape 18). Le texte produit pour Discord ne dépend pas de la langue de l'interface.
 - **Mise en ligne sur GitHub Pages** (étape 19), après que j'aurai rendu le dépôt public.
 
+### Prévu ensuite (`ROADMAP.md`, partie 5)
+
+Même fonctionnement : une étape à la fois, scénarios ajoutés en §6 au début de chaque étape.
+
+- **Modèles de messages** (étape 20) : j'enregistre un message entier sous un nom, je le retrouve à chaque visite (dans mon navigateur seulement) et je m'en sers pour commencer un nouveau message ; je peux sortir mes modèles dans un fichier et les recharger (sauvegarde, autre ordinateur, à donner à quelqu'un). Rien n'est envoyé en ligne.
+- **Largeur des panneaux réglable** (étape 21) : une séparation à faire glisser entre l'éditeur de gauche et le texte Discord de droite ; la largeur choisie est gardée d'une visite à l'autre.
+
 ### Hors périmètre
 
 À ne **pas** implémenter, mais à ne pas rendre impossible :

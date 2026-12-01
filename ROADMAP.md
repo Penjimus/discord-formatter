@@ -316,6 +316,42 @@ Mêmes règles que la partie 3 (une étape = une session, plan d'abord, scénari
 
 Choix faits (1A, 2A, 3A) : dépôt public tel quel, mise à jour automatique après les tests (`.github/workflows/pages.yml`), `README.md` en français et en anglais ; licence PolyForm Noncommercial 1.0.0 au nom de Benjamin Moro (`LICENSE.md`). Site : https://penjimus.github.io/discord-formatter/. Scénarios S40 à S43 (`SPEC.md` §6). Émojis chargés dès l'ouverture de la page (demande de l'utilisateur).
 
+---
+
+## Partie 5 : modèles de messages et confort
+
+Mêmes règles que les parties 3 et 4 (une étape = une session, plan d'abord, cœur avant interface, scénarios écrits dans `SPEC.md` §6 au début de l'étape, tests, validation, commit). Après chaque étape validée, l'envoi sur GitHub met le site à jour (avec l'accord de l'utilisateur).
+
+### [ ] Étape 20 : Modèles de messages
+
+**Objectif** : enregistrer des messages entiers comme modèles, les retrouver à chaque visite et s'en servir pour commencer un nouveau message.
+
+- Un modèle = **un message entier** avec un nom (pas un morceau inséré au curseur). On enregistre le texte de droite tel quel, comme le brouillon (étape 16) : rien n'est perdu, même une syntaxe non reconnue.
+- Gardés **dans le navigateur seulement**, d'une visite à l'autre (`SPEC.md` §7) ; aucun modèle fourni d'office par l'appli.
+- Gestes prévus : enregistrer le message en cours comme modèle (avec un nom) ; voir la liste ; **utiliser** un modèle, qui remplace le texte en cours ; renommer ; supprimer.
+- **Exporter / importer** : un bouton crée un fichier contenant ses modèles (téléchargé sur l'ordinateur), un autre recharge un tel fichier. Rien n'est envoyé en ligne. Un fichier illisible ou d'un autre type est refusé avec un message, sans rien perdre.
+- Cœur d'abord : format du fichier, lecture tolérante (fichier abîmé, modèle vide, nom en double), tests ; interface ensuite. Textes dans les deux langues (`src/ui/i18n/`), guides `guide.html` et `guide-en.html` et `README.md` mis à jour.
+- Questions à trancher pendant l'étape :
+  - où placer les modèles dans l'interface (bouton dans l'en-tête qui ouvre une fenêtre, liste à côté d'un panneau…) ?
+  - utiliser un modèle quand le texte en cours n'est pas vide : demander confirmation ? Le texte remplacé est-il récupérable (« Annuler ») ?
+  - enregistrer sous un nom déjà pris : remplacer le modèle (après confirmation) ou refuser ?
+  - importer : ajouter aux modèles existants ou tout remplacer ? Que faire d'un nom déjà présent ?
+  - la limite 2000 / 4000 fait-elle partie du modèle ?
+  - un modèle peut-il être mis à jour avec le texte en cours (en plus de renommer et supprimer) ?
+  - lien avec « Plusieurs brouillons avec un nom » (mises à jour possibles plus tard) : les modèles le remplacent-ils ?
+
+**Validation** : l'utilisateur enregistre deux ou trois modèles, ferme et rouvre la page (sur le site en ligne), les retrouve, en utilise un, le renomme, en supprime un, exporte le fichier, vide ses modèles, réimporte le fichier et retrouve tout. Le texte produit est identique à celui enregistré.
+
+### [ ] Étape 21 : Largeur des panneaux réglable
+
+**Objectif** : changer la place donnée à l'éditeur de gauche et au texte Discord de droite.
+
+- Une **séparation à faire glisser** entre les deux panneaux ; la largeur choisie est **gardée dans le navigateur** d'une visite à l'autre (comme la limite et la langue).
+- C'est un **affichage** : le document et le texte de droite ne changent pas ; les cadres des messages découpés suivent la largeur du panneau droit.
+- Questions à trancher pendant l'étape : largeur minimale de chaque panneau ? un moyen de revenir à moitié-moitié (double-clic sur la séparation, bouton) ? réglable aussi au clavier ? l'aperçu façon Discord (sous les panneaux, toute la largeur) reste-t-il inchangé ?
+
+**Validation** : l'utilisateur fait glisser la séparation dans les deux sens, écrit et copie normalement, ferme et rouvre la page : la largeur choisie est retrouvée.
+
 ## Mises à jour possibles plus tard
 
 À ne faire que si le point pose un vrai problème à l'usage :
@@ -599,6 +635,8 @@ Sur Mac, Ctrl est remplacé par Cmd.
 | 2026-11-14 | 19 | Mise en ligne par GitHub Actions (`.github/workflows/pages.yml`), Node « LTS », aussi lançable à la main depuis l'onglet Actions | Décidé par Claude |
 | 2026-11-14 | 19 | Émojis chargés dès l'ouverture de la page ; une pastille `:nom:` déjà affichée se redessine en émoji quand ils sont chargés (le premier `:star:` collé restait en texte) | Demande de l'utilisateur ; correction de la cause décidée par Claude |
 | 2026-11-14 | 19 | Étape validée par l'utilisateur (site public ouvert, écriture, copie vers Discord, brouillon retrouvé, langue, guide) | — |
+| 2026-12-01 | — | Partie 5 : modèles de messages (étape 20) puis largeur des panneaux réglable (étape 21). Modèle = message entier, enregistré par l'utilisateur dans son navigateur, avec export / import par fichier ; largeur réglée en faisant glisser une séparation, gardée d'une visite à l'autre, faite après les modèles. `SPEC.md` §9 mis à jour | Choix de l'utilisateur |
+| 2026-12-01 | — | Contenu détaillé des étapes 20 et 21 (gestes, questions à trancher, validation) | Proposé par Claude ; à valider étape par étape |
 
 ---
 
