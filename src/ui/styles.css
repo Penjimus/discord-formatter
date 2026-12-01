@@ -27,7 +27,27 @@ body { margin: 0; background: var(--bg); }
 .app-header p { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
 .app-header a { color: var(--accent); margin-left: 8px; }
 
-.panels { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.panels { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 16px 1fr; }
+/* Largeur réglable (étape 21) : colonnes fixées, pour qu'un panneau masqué ne décale pas les autres. */
+.panels > :first-child { grid-column: 1; min-width: 0; }
+.panels > .panel-separator { grid-column: 2; }
+.panels > .right-column { grid-column: 3; min-width: 0; }
+.panels.left-hidden > :first-child,
+.panels.right-hidden > .right-column { display: none; }
+.panel-separator {
+  display: flex; align-items: center; justify-content: center;
+  cursor: col-resize; touch-action: none; border-radius: 4px;
+}
+.panel-separator-grip { width: 4px; height: 48px; border-radius: 2px; background: var(--border); }
+.panel-separator:hover .panel-separator-grip,
+.is-resizing-panels .panel-separator-grip { background: var(--accent); }
+/* Un panneau masqué : la séparation, collée au bord, se voit mieux pour le faire réapparaître. */
+.panels.left-hidden > .panel-separator,
+.panels.right-hidden > .panel-separator { background: var(--accent-soft); }
+.panels.left-hidden > .panel-separator .panel-separator-grip,
+.panels.right-hidden > .panel-separator .panel-separator-grip { height: 96px; }
+/* Pendant le glissement : pas de sélection de texte, curseur de réglage partout. */
+body.is-resizing-panels { cursor: col-resize; user-select: none; }
 
 .panel {
   display: flex; flex-direction: column; min-height: 0;

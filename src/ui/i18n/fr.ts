@@ -18,6 +18,14 @@ export const fr = {
     languageTitle: 'Interface en français',
   },
 
+  panels: {
+    separator: 'Séparation entre les deux panneaux',
+    separatorTitle: 'Faites glisser pour changer la largeur des panneaux (jusqu\'au bord pour en masquer un). '
+      + 'Double-clic : moitié-moitié',
+    half: '◧ Moitié-moitié',
+    halfTitle: 'Remettre les deux panneaux à la même largeur (fait réapparaître un panneau masqué)',
+  },
+
   counter: {
     over: (count: string) => `${count} de trop`,
     remaining: (count: string, value: number) => `${count} ${plural(value, 'restant')}`,

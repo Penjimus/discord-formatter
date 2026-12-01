@@ -342,7 +342,7 @@ Mêmes règles que les parties 3 et 4 (une étape = une session, plan d'abord, c
 
 **Validation** : l'utilisateur enregistre deux ou trois modèles, ferme et rouvre la page (sur le site en ligne), les retrouve, en utilise un, le renomme, en supprime un, exporte le fichier, vide ses modèles, réimporte le fichier et retrouve tout. Le texte produit est identique à celui enregistré.
 
-### [ ] Étape 21 : Largeur des panneaux réglable
+### [x] Étape 21 : Largeur des panneaux réglable
 
 **Objectif** : changer la place donnée à l'éditeur de gauche et au texte Discord de droite.
 
@@ -351,6 +351,8 @@ Mêmes règles que les parties 3 et 4 (une étape = une session, plan d'abord, c
 - Questions à trancher pendant l'étape : largeur minimale de chaque panneau ? un moyen de revenir à moitié-moitié (double-clic sur la séparation, bouton) ? réglable aussi au clavier ? l'aperçu façon Discord (sous les panneaux, toute la largeur) reste-t-il inchangé ?
 
 **Validation** : l'utilisateur fait glisser la séparation dans les deux sens, écrit et copie normalement, ferme et rouvre la page : la largeur choisie est retrouvée.
+
+Choix faits : séparation à faire glisser jusqu'à masquer un panneau (le compteur suit le panneau droit), double-clic ou bouton « ◧ Moitié-moitié » pour revenir, souris seulement, aperçu inchangé. Scénarios S49 à S52 (`SPEC.md` §6). Calcul : `src/ui/panelWidth.ts` ; séparation : `src/ui/PanelSeparator.tsx`.
 
 ## Mises à jour possibles plus tard
 
@@ -644,6 +646,9 @@ Sur Mac, Ctrl est remplacé par Cmd.
 | 2026-12-01 | 20 | Noms comparés sans tenir compte des majuscules ni des espaces au bord ; liste par ordre alphabétique (accents ignorés) ; nom limité à 200 caractères ; texte vide ou nom vide non enregistrés ; renommer vers un nom pris : refusé avec un message ; suppression confirmée ; dans un fichier, deux fois le même nom → « Nom (2) » ; modèle abîmé (nom ou texte absent ou vide) écarté et compté ; fichier de plus de 5 Mo refusé sans être lu | Décidé par Claude |
 | 2026-12-01 | 20 | Navigateur qui refuse l'enregistrement : message dans la fenêtre, la liste reste comme avant (contrairement au brouillon, silencieux) ; utiliser un modèle ferme la fenêtre ; chaque modèle de la liste montre sa première ligne non vide | Décidé par Claude |
 | 2026-12-01 | 20 | Étape validée par l'utilisateur (enregistrer, retrouver après réouverture, utiliser, renommer, supprimer, exporter, importer) | — |
+| 2026-12-01 | 21 | Séparation à faire glisser jusqu'à masquer un panneau, à gauche comme à droite (Q1) ; retour à moitié-moitié par double-clic sur la séparation et par un bouton de l'en-tête, qui fait aussi réapparaître un panneau masqué (Q2 C) ; souris seulement, pas de réglage au clavier (Q3 B) ; aperçu inchangé, toute la largeur (Q4 A) ; panneau droit masqué = compteur masqué aussi (exception ajoutée à `SPEC.md` §3). Scénarios S49 à S52 | Choix de l'utilisateur |
+| 2026-12-01 | 21 | Largeur gardée en proportion ; largeur minimale d'un panneau affiché 300 px ; poussé à moins de 150 px, il se masque ; panneau masqué gardé ouvert en coulisse (tenu à jour) ; enregistrement quand on lâche la souris ; mémoire illisible ou bloquée : moitié-moitié sans message ; aucune dépendance ajoutée | Décidé par Claude |
+| 2026-12-01 | 21 | Étape validée par l'utilisateur (glisser dans les deux sens, panneau masqué puis revenu, largeur retrouvée à la réouverture) | — |
 
 ---
 

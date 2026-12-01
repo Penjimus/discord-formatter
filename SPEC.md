@@ -26,7 +26,7 @@ Deux panneaux côte à côte :
 - Écrire, coller ou modifier à droite met à jour la gauche immédiatement.
 - Un bouton « Copier » sur le panneau droit copie le texte formaté dans le presse-papiers.
 - Le panneau droit affiche le texte brut (pas un aperçu stylé) : c'est ce qui est collé dans Discord.
-- Un **compteur de caractères** est visible en permanence et porte sur le texte du panneau droit (ce que Discord comptera réellement).
+- Un **compteur de caractères** est visible en permanence (sauf quand j'ai masqué le panneau droit, S50) et porte sur le texte du panneau droit (ce que Discord comptera réellement).
 - Un **bouton à deux positions (2000 / 4000)** permet de choisir la limite selon l'abonnement Nitro de l'utilisateur.
 - Une **barre de progression** montre le nombre de caractères restants. Elle change d'aspect en cas de dépassement.
 - **L'écriture reste libre** : l'appli ne bloque, ne tronque et ne coupe jamais le texte, même au-delà de la limite. Au-delà, les messages découpés s'affichent à part, sous le panneau droit (S25, S26), sans toucher au texte.
@@ -134,6 +134,12 @@ Chaque scénario est un critère de réussite. Les résultats exacts dépendent 
 - **S47** — Je renomme un modèle (un nom vide ou déjà pris est refusé avec un message) ou je le supprime (après confirmation). Le texte du modèle n'est pas touché par un changement de nom.
 - **S48** — « Exporter » télécharge un fichier `modeles-discord-formatter.json` qui contient tous mes modèles ; rien n'est envoyé en ligne. « Importer » recharge un tel fichier : ses modèles **s'ajoutent** aux miens, aucun des miens n'est effacé. Si des noms existent déjà, **une seule question** en donne la liste et propose « Remplacer » (les miens sont écrasés), « Garder les deux » (ceux du fichier deviennent « Nom (2) ») ou « Annuler » (rien n'est importé). Un fichier illisible ou d'un autre type est refusé avec un message, mes modèles ne sont pas touchés ; dans un fichier en partie abîmé, les modèles lisibles sont importés et le nombre de modèles écartés est indiqué.
 
+### Largeur des panneaux (étape 21)
+- **S49** — Je fais glisser la séparation entre les deux panneaux vers la gauche ou vers la droite → les deux panneaux changent de largeur. C'est un simple affichage : le document, le texte de droite, le brouillon et le compteur ne changent pas. Les cadres des messages découpés suivent la largeur du panneau droit ; l'aperçu façon Discord reste sous les panneaux, sur toute la largeur.
+- **S50** — Un panneau affiché garde une largeur suffisante pour servir (environ 300 pixels). Si je pousse la séparation plus loin vers un bord, ce panneau se **masque entièrement** (à gauche comme à droite). Panneau droit masqué : son compteur, son bouton « Copier », l'avertissement des modèles de mention et les messages découpés sont masqués avec lui ; l'aperçu reste. Le panneau masqué continue d'être tenu à jour. La séparation reste au bord : la faire glisser fait réapparaître le panneau.
+- **S51** — Un double-clic sur la séparation, ou le bouton « Moitié-moitié » de l'en-tête, remet les deux panneaux à moitié-moitié, et fait réapparaître un panneau masqué.
+- **S52** — Je ferme et je rouvre la page → je retrouve la même répartition (panneau masqué compris), gardée **dans mon navigateur seulement**, en proportion de la largeur (dans une fenêtre plus petite, chaque panneau garde la même part). Si elle est illisible ou si la mémoire est bloquée : moitié-moitié, sans message.
+
 ## 7. Contraintes techniques
 
 Exprimées en langage simple. Le choix précis des technologies est laissé à Claude Code, qui doit **proposer 2-3 options avec leurs compromis et une recommandation, puis attendre ma décision**.
@@ -208,6 +214,7 @@ Même fonctionnement : une étape à la fois, scénarios ajoutés en §6 au déb
 | Brouillon | Étape 16 : un seul, enregistré automatiquement dans le navigateur (texte de droite et limite) ; plusieurs brouillons nommés : évolution possible plus tard |
 | Modèles de messages | Étape 20 : fenêtre ouverte par un bouton de l'en-tête ; message entier (texte de droite, sans la limite), gardé dans le navigateur ; confirmation avant de remplacer un texte ou un modèle ; export / import par fichier, une seule question pour les noms en double ; les « brouillons avec un nom » restent une idée à part |
 | Aperçu façon Discord | Étape 17 : sous les deux panneaux, sur toute la largeur, la page défile ; « Vous », rond coloré et heure ; messages découpés l'un sous l'autre ; bouton pour le masquer |
+| Largeur des panneaux | Étape 21 : séparation à faire glisser, jusqu'à masquer un panneau ; double-clic ou bouton « Moitié-moitié » pour revenir ; souris seulement ; gardée dans le navigateur ; le compteur suit le panneau droit ; aperçu inchangé |
 
 ### À préciser
 Aucun point ouvert pour l'instant.

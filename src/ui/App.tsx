@@ -16,6 +16,8 @@ import { SplitMessages } from './SplitMessages';
 import { TemplateWarning } from './TemplateWarning';
 import { VisualPanel, type VisualHandle } from './VisualPanel';
 import { MessageTemplatesDialog } from './MessageTemplatesDialog';
+import { PanelSeparator } from './PanelSeparator';
+import { columnsTemplate, HALF_SHARE, hiddenPanel, loadShare, saveShare } from './panelWidth';
 import { loadDraft, saveDraft } from './draftStorage';
 import type { Draft } from '../core/draft';
 import { LANGUAGES, TEXTS, setLanguage, useLanguage, useTexts } from './i18n/language';
@@ -44,6 +46,15 @@ export function App() {
   const [previewShown, setPreviewShown] = useState(true);
   // Fenêtre des modèles de messages (S44 à S48).
   const [templatesOpen, setTemplatesOpen] = useState(false);
+  // Largeur des panneaux (S49 à S52) : part du panneau gauche, gardée dans le navigateur.
+  const [panelShare, setPanelShare] = useState(loadShare);
+  const panelsRef = useRef<HTMLElement | null>(null);
+  const keepPanelShare = useCallback((share: number) => {
+    setPanelShare(share);
+    saveShare(share);
+  }, []);
+  const resetPanelShare = useCallback(() => keepPanelShare(HALF_SHARE), [keepPanelShare]);
+  const hidden = hiddenPanel(panelShare);
 
   const texts = useTexts();
   const language = useLanguage();
@@ -149,6 +160,9 @@ export function App() {
             onClick={() => setTemplatesOpen(true)}>
             {texts.messageTemplates.button}
           </button>
+          <button type="button" className="style-button" title={texts.panels.halfTitle} onClick={resetPanelShare}>
+            {texts.panels.half}
+          </button>
           <span className="language-switch" role="group" aria-label={texts.app.languageGroup}>
             {LANGUAGES.map((choice) => (
               <button key={choice} type="button" lang={choice} aria-pressed={choice === language}
@@ -163,8 +177,11 @@ export function App() {
       {templatesOpen && (
         <MessageTemplatesDialog currentText={discordText} onUse={applyTemplate} onClose={() => setTemplatesOpen(false)} />
       )}
-      <main className="panels">
+      {/* Un panneau masqué reste ouvert en coulisse : il est tenu à jour et réapparaît tel quel (S50). */}
+      <main ref={panelsRef} className={`panels${hidden ? ` ${hidden}-hidden` : ''}`}
+        style={{ gridTemplateColumns: columnsTemplate(panelShare) }}>
         {visualPanel}
+        <PanelSeparator areaRef={panelsRef} onMove={setPanelShare} onRelease={keepPanelShare} onReset={resetPanelShare} />
         <div className="right-column">
           <DiscordTextPanel initialText={initialDraft.text} onUserChange={onTextChange} handleRef={textRef}
             collapsed={expandedSplit !== null}

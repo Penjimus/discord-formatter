@@ -15,6 +15,14 @@ export const en: Texts = {
     languageTitle: 'Interface in English',
   },
 
+  panels: {
+    separator: 'Divider between the two panels',
+    separatorTitle: 'Drag to change the width of the panels (all the way to the edge to hide one). '
+      + 'Double-click: half and half',
+    half: '◧ Half and half',
+    halfTitle: 'Give both panels the same width again (brings back a hidden panel)',
+  },
+
   counter: {
     over: (count: string) => `${count} too many`,
     remaining: (count: string) => `${count} left`,
