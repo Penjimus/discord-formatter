@@ -127,6 +127,13 @@ Chaque scénario est un critère de réussite. Les résultats exacts dépendent 
 - **S42** — Quand j'envoie une nouvelle version sur GitHub, le site se met à jour tout seul en quelques minutes, seulement si tous les tests passent ; sinon l'ancienne version reste en ligne.
 - **S43** — La page du dépôt sur GitHub présente l'appli en français et en anglais (ce qu'elle fait, lien vers le site, rien n'est envoyé ailleurs) et indique sa licence.
 
+### Modèles de messages (étape 20)
+- **S44** — Le bouton « Modèles » de l'en-tête ouvre une fenêtre. J'y donne un nom et j'enregistre le message en cours → il apparaît dans la liste (rangée par ordre alphabétique). Le modèle garde le texte de droite **exactement** (syntaxe non reconnue et caractères invisibles compris), sans la limite 2000 / 4000. Un texte vide ou un nom vide ne s'enregistre pas. Un nom déjà pris (majuscules et espaces au bord ignorés) : « Remplacer le modèle existant ? » ; oui = le modèle prend le texte en cours (c'est ainsi qu'on met un modèle à jour).
+- **S45** — Je ferme et je rouvre la page → je retrouve mes modèles, gardés **dans mon navigateur seulement** (rien n'est envoyé ; le site et l'appli lancée en local ont deux listes séparées). L'appli ne fournit aucun modèle d'office. Si le navigateur refuse l'enregistrement (mémoire bloquée ou pleine), un message le dit et la liste reste comme avant.
+- **S46** — J'utilise un modèle → son texte remplace le texte en cours : à droite exactement tel qu'enregistré, à gauche son rendu ; la limite ne change pas ; le brouillon devient ce texte. Si le texte en cours n'est pas vide, l'appli demande d'abord « Remplacer le texte en cours ? ».
+- **S47** — Je renomme un modèle (un nom vide ou déjà pris est refusé avec un message) ou je le supprime (après confirmation). Le texte du modèle n'est pas touché par un changement de nom.
+- **S48** — « Exporter » télécharge un fichier `modeles-discord-formatter.json` qui contient tous mes modèles ; rien n'est envoyé en ligne. « Importer » recharge un tel fichier : ses modèles **s'ajoutent** aux miens, aucun des miens n'est effacé. Si des noms existent déjà, **une seule question** en donne la liste et propose « Remplacer » (les miens sont écrasés), « Garder les deux » (ceux du fichier deviennent « Nom (2) ») ou « Annuler » (rien n'est importé). Un fichier illisible ou d'un autre type est refusé avec un message, mes modèles ne sont pas touchés ; dans un fichier en partie abîmé, les modèles lisibles sont importés et le nombre de modèles écartés est indiqué.
+
 ## 7. Contraintes techniques
 
 Exprimées en langage simple. Le choix précis des technologies est laissé à Claude Code, qui doit **proposer 2-3 options avec leurs compromis et une recommandation, puis attendre ma décision**.
@@ -199,6 +206,7 @@ Même fonctionnement : une étape à la fois, scénarios ajoutés en §6 au déb
 | Limite de caractères | Bouton 2000 / 4000 choisi par l'utilisateur |
 | Dépassement | Écriture libre, barre de progression ; messages découpés affichés en cadres sous le panneau droit (étape 15b) |
 | Brouillon | Étape 16 : un seul, enregistré automatiquement dans le navigateur (texte de droite et limite) ; plusieurs brouillons nommés : évolution possible plus tard |
+| Modèles de messages | Étape 20 : fenêtre ouverte par un bouton de l'en-tête ; message entier (texte de droite, sans la limite), gardé dans le navigateur ; confirmation avant de remplacer un texte ou un modèle ; export / import par fichier, une seule question pour les noms en double ; les « brouillons avec un nom » restent une idée à part |
 | Aperçu façon Discord | Étape 17 : sous les deux panneaux, sur toute la largeur, la page défile ; « Vous », rond coloré et heure ; messages découpés l'un sous l'autre ; bouton pour le masquer |
 
 ### À préciser

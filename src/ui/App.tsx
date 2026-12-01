@@ -15,6 +15,7 @@ import { DiscordTextPanel, type DiscordTextHandle } from './DiscordTextPanel';
 import { SplitMessages } from './SplitMessages';
 import { TemplateWarning } from './TemplateWarning';
 import { VisualPanel, type VisualHandle } from './VisualPanel';
+import { MessageTemplatesDialog } from './MessageTemplatesDialog';
 import { loadDraft, saveDraft } from './draftStorage';
 import type { Draft } from '../core/draft';
 import { LANGUAGES, TEXTS, setLanguage, useLanguage, useTexts } from './i18n/language';
@@ -41,6 +42,8 @@ export function App() {
   const [draftSaved, setDraftSaved] = useState(false);
   // Aperçu façon Discord sous les panneaux (S31) ; affiché à chaque ouverture, non mémorisé.
   const [previewShown, setPreviewShown] = useState(true);
+  // Fenêtre des modèles de messages (S44 à S48).
+  const [templatesOpen, setTemplatesOpen] = useState(false);
 
   const texts = useTexts();
   const language = useLanguage();
@@ -96,6 +99,12 @@ export function App() {
     visualRef.current?.showDocument(message);
   }, [textChanged]);
 
+  // Un modèle utilisé : son texte remplace celui de droite, puis il est relu comme un texte collé (S46).
+  const applyTemplate = useCallback((text: string) => {
+    textRef.current?.setText(text);
+    onTextChange(text);
+  }, [onTextChange]);
+
   // La gauche n'est pas redessinée à chaque frappe pour le compteur : l'élément est gardé tel quel.
   const visualPanel = useMemo(
     () => <VisualPanel initialDocument={documentRef.current} onUserChange={onVisualChange} handleRef={visualRef} />,
@@ -135,16 +144,25 @@ export function App() {
             <a href={texts.app.guidePage} target="_blank" rel="noreferrer">{texts.app.guide}</a>
           </p>
         </div>
-        <span className="language-switch" role="group" aria-label={texts.app.languageGroup}>
-          {LANGUAGES.map((choice) => (
-            <button key={choice} type="button" lang={choice} aria-pressed={choice === language}
-              className={choice === language ? 'is-active' : undefined}
-              title={TEXTS[choice].app.languageTitle} onClick={() => setLanguage(choice)}>
-              {choice.toUpperCase()}
-            </button>
-          ))}
-        </span>
+        <div className="header-actions">
+          <button type="button" className="style-button" title={texts.messageTemplates.buttonTitle}
+            onClick={() => setTemplatesOpen(true)}>
+            {texts.messageTemplates.button}
+          </button>
+          <span className="language-switch" role="group" aria-label={texts.app.languageGroup}>
+            {LANGUAGES.map((choice) => (
+              <button key={choice} type="button" lang={choice} aria-pressed={choice === language}
+                className={choice === language ? 'is-active' : undefined}
+                title={TEXTS[choice].app.languageTitle} onClick={() => setLanguage(choice)}>
+                {choice.toUpperCase()}
+              </button>
+            ))}
+          </span>
+        </div>
       </header>
+      {templatesOpen && (
+        <MessageTemplatesDialog currentText={discordText} onUse={applyTemplate} onClose={() => setTemplatesOpen(false)} />
+      )}
       <main className="panels">
         {visualPanel}
         <div className="right-column">

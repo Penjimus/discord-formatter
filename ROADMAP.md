@@ -322,7 +322,7 @@ Choix faits (1A, 2A, 3A) : dépôt public tel quel, mise à jour automatique apr
 
 Mêmes règles que les parties 3 et 4 (une étape = une session, plan d'abord, cœur avant interface, scénarios écrits dans `SPEC.md` §6 au début de l'étape, tests, validation, commit). Après chaque étape validée, l'envoi sur GitHub met le site à jour (avec l'accord de l'utilisateur).
 
-### [ ] Étape 20 : Modèles de messages
+### [x] Étape 20 : Modèles de messages
 
 **Objectif** : enregistrer des messages entiers comme modèles, les retrouver à chaque visite et s'en servir pour commencer un nouveau message.
 
@@ -401,6 +401,7 @@ Mêmes règles que les parties 3 et 4 (une étape = une session, plan d'abord, c
 | Flèches haut / bas, Entrée ou Tab dans les propositions | Choisir une proposition et insérer le modèle, suivi d'un espace | Étape 10 |
 | Espace ou Échap dans les propositions | Les ferme sans ajouter d'espace ; l'écriture reprend | Étape 10 |
 | Échap ou Entrée dans la fenêtre de lien | Ferme la fenêtre / insère ou modifie le lien | Étape 14 |
+| Entrée dans le nom d'un modèle / Échap dans la fenêtre des modèles | Enregistre le texte en cours / annule la question en cours, sinon ferme la fenêtre | Étape 20 |
 
 ### Panneau de droite (texte Discord)
 
@@ -637,6 +638,12 @@ Sur Mac, Ctrl est remplacé par Cmd.
 | 2026-11-14 | 19 | Étape validée par l'utilisateur (site public ouvert, écriture, copie vers Discord, brouillon retrouvé, langue, guide) | — |
 | 2026-12-01 | — | Partie 5 : modèles de messages (étape 20) puis largeur des panneaux réglable (étape 21). Modèle = message entier, enregistré par l'utilisateur dans son navigateur, avec export / import par fichier ; largeur réglée en faisant glisser une séparation, gardée d'une visite à l'autre, faite après les modèles. `SPEC.md` §9 mis à jour | Choix de l'utilisateur |
 | 2026-12-01 | — | Contenu détaillé des étapes 20 et 21 (gestes, questions à trancher, validation) | Proposé par Claude ; à valider étape par étape |
+| 2026-12-01 | 20 | Bouton « Modèles » dans l'en-tête qui ouvre une fenêtre (1A) ; confirmation avant d'utiliser un modèle si le texte en cours n'est pas vide (2A) ; nom déjà pris : « Remplacer ? », ce qui sert aussi à mettre un modèle à jour (3A) ; limite 2000 / 4000 hors du modèle (5A) ; « Plusieurs brouillons avec un nom » gardé à part dans « Mises à jour possibles plus tard » (6B). Scénarios S44 à S48 | Choix de l'utilisateur |
+| 2026-12-01 | 20 | Import : les modèles du fichier s'ajoutent, aucun n'est effacé ; noms déjà présents : **une seule question** pour tout le fichier (« Remplacer », « Garder les deux » → « Nom (2) », « Annuler ») | Choix de l'utilisateur (Q4, option A) |
+| 2026-12-01 | 20 | Cœur `src/core/messageTemplates.ts` (nommé ainsi pour ne pas confondre avec les modèles de mention) ; mémoire du navigateur et fichiers dans `src/ui/messageTemplateStorage.ts` ; même format pour la mémoire et le fichier (`.json`, marque `discord-formatter-modeles`, version 1, une entrée par ligne) | Décidé par Claude |
+| 2026-12-01 | 20 | Noms comparés sans tenir compte des majuscules ni des espaces au bord ; liste par ordre alphabétique (accents ignorés) ; nom limité à 200 caractères ; texte vide ou nom vide non enregistrés ; renommer vers un nom pris : refusé avec un message ; suppression confirmée ; dans un fichier, deux fois le même nom → « Nom (2) » ; modèle abîmé (nom ou texte absent ou vide) écarté et compté ; fichier de plus de 5 Mo refusé sans être lu | Décidé par Claude |
+| 2026-12-01 | 20 | Navigateur qui refuse l'enregistrement : message dans la fenêtre, la liste reste comme avant (contrairement au brouillon, silencieux) ; utiliser un modèle ferme la fenêtre ; chaque modèle de la liste montre sa première ligne non vide | Décidé par Claude |
+| 2026-12-01 | 20 | Étape validée par l'utilisateur (enregistrer, retrouver après réouverture, utiliser, renommer, supprimer, exporter, importer) | — |
 
 ---
 

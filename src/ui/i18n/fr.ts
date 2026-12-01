@@ -52,6 +52,52 @@ export const fr = {
     invisibleSpace: 'Espace invisible (U+200B)',
   },
 
+  messageTemplates: {
+    button: 'Modèles',
+    buttonTitle: 'Enregistrer le message en cours comme modèle, ou repartir d\'un modèle',
+    title: 'Modèles de messages',
+    help: 'Un modèle garde un message entier, exactement tel qu\'il est à droite. Vos modèles sont gardés dans ce '
+      + 'navigateur seulement ; exportez-les pour les sauvegarder ou les utiliser ailleurs.',
+    nameLabel: 'Nom du modèle',
+    save: 'Enregistrer le texte en cours',
+    saved: (name: string) => `✓ Modèle « ${name} » enregistré.`,
+    renamed: (name: string) => `✓ Modèle renommé « ${name} ».`,
+    deleted: (name: string) => `✓ Modèle « ${name} » supprimé.`,
+    empty: 'Aucun modèle pour l\'instant.',
+    use: 'Utiliser',
+    rename: 'Renommer',
+    newName: 'Nouveau nom',
+    confirmRename: 'Valider',
+    delete: 'Supprimer',
+    replace: 'Remplacer',
+    keepBoth: 'Garder les deux',
+    cancel: 'Annuler',
+    close: 'Fermer',
+    confirmReplaceTemplate: (name: string) => `Un modèle « ${name} » existe déjà. Le remplacer par le texte en cours ?`,
+    confirmUse: (name: string) => `Remplacer le texte en cours par le modèle « ${name} » ?`,
+    confirmDelete: (name: string) => `Supprimer le modèle « ${name} » ? Il ne pourra pas être récupéré.`,
+    errors: {
+      'empty-name': 'Donnez un nom au modèle.',
+      'empty-text': 'Le texte en cours est vide : écrivez un message avant de l\'enregistrer.',
+      'name-taken': 'Ce nom est déjà pris par un autre modèle.',
+    },
+    storageRefused: 'Le navigateur a refusé l\'enregistrement (mémoire bloquée ou pleine) : vos modèles n\'ont pas changé.',
+    export: 'Exporter',
+    exportTitle: 'Télécharger un fichier contenant tous vos modèles',
+    import: 'Importer',
+    importTitle: 'Ajouter les modèles d\'un fichier exporté',
+    fileRefused: 'Fichier refusé : ce n\'est pas un fichier de modèles de Discord Formatter, ou il est illisible. '
+      + 'Vos modèles n\'ont pas changé.',
+    nothingToImport: (skipped: number) => (skipped > 0
+      ? `Aucun modèle lisible dans ce fichier (${skipped} ${plural(skipped, 'modèle')} ${plural(skipped, 'abîmé')}). Vos modèles n'ont pas changé.`
+      : 'Ce fichier ne contient aucun modèle.'),
+    importConflict: (count: number) => (count > 1
+      ? `${count} modèles du fichier portent un nom déjà utilisé :`
+      : 'Un modèle du fichier porte un nom déjà utilisé :'),
+    imported: (count: number, skipped: number) => `✓ ${count} ${plural(count, 'modèle')} ${plural(count, 'importé')}.`
+      + (skipped > 0 ? ` ${skipped} ${plural(skipped, 'modèle')} ${plural(skipped, 'abîmé')}, ${plural(skipped, 'écarté')}.` : ''),
+  },
+
   templateWarning: (names: string) =>
     `À compléter dans Discord : remplacez ${names} par le vrai identifiant (mode développeur, clic droit > Copier `
     + 'l\'identifiant), ou mentionnez directement la personne, le rôle ou le salon.',

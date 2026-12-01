@@ -49,6 +49,52 @@ export const en: Texts = {
     invisibleSpace: 'Invisible space (U+200B)',
   },
 
+  messageTemplates: {
+    button: 'Templates',
+    buttonTitle: 'Save the current message as a template, or start from a template',
+    title: 'Message templates',
+    help: 'A template keeps a whole message, exactly as it is on the right. Your templates are kept in this '
+      + 'browser only; export them to back them up or use them elsewhere.',
+    nameLabel: 'Template name',
+    save: 'Save the current text',
+    saved: (name: string) => `✓ Template “${name}” saved.`,
+    renamed: (name: string) => `✓ Template renamed “${name}”.`,
+    deleted: (name: string) => `✓ Template “${name}” deleted.`,
+    empty: 'No templates yet.',
+    use: 'Use',
+    rename: 'Rename',
+    newName: 'New name',
+    confirmRename: 'OK',
+    delete: 'Delete',
+    replace: 'Replace',
+    keepBoth: 'Keep both',
+    cancel: 'Cancel',
+    close: 'Close',
+    confirmReplaceTemplate: (name: string) => `A template named “${name}” already exists. Replace it with the current text?`,
+    confirmUse: (name: string) => `Replace the current text with the template “${name}”?`,
+    confirmDelete: (name: string) => `Delete the template “${name}”? It cannot be recovered.`,
+    errors: {
+      'empty-name': 'Give the template a name.',
+      'empty-text': 'The current text is empty: write a message before saving it.',
+      'name-taken': 'This name is already used by another template.',
+    },
+    storageRefused: 'The browser refused to save (storage blocked or full): your templates have not changed.',
+    export: 'Export',
+    exportTitle: 'Download a file containing all your templates',
+    import: 'Import',
+    importTitle: 'Add the templates from an exported file',
+    fileRefused: 'File refused: this is not a Discord Formatter templates file, or it cannot be read. '
+      + 'Your templates have not changed.',
+    nothingToImport: (skipped: number) => (skipped > 0
+      ? `No readable template in this file (${skipped} damaged ${plural(skipped, 'template')}). Your templates have not changed.`
+      : 'This file contains no templates.'),
+    importConflict: (count: number) => (count > 1
+      ? `${count} templates in the file have a name already in use:`
+      : 'A template in the file has a name already in use:'),
+    imported: (count: number, skipped: number) => `✓ ${count} ${plural(count, 'template')} imported.`
+      + (skipped > 0 ? ` ${skipped} damaged ${plural(skipped, 'template')} skipped.` : ''),
+  },
+
   templateWarning: (names: string) =>
     `To fill in on Discord: replace ${names} with the real ID (Developer Mode, right-click > Copy ID), `
     + 'or mention the person, role or channel directly.',
